@@ -1,0 +1,1224 @@
+{
+  "run": "skill-eval-20261224-010119-459160",
+  "model": {
+    "ready": "base",
+    "load_seconds": 112.005,
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU"
+  },
+  "sdk": "0.2.202",
+  "version": "v2-e5cc8b01c037",
+  "plan": {
+    "cases": [
+      "s2",
+      "s1"
+    ],
+    "context_budget": 1200
+  },
+  "groups": {
+    "baseline": {
+      "pass_local": 1,
+      "tools": 7,
+      "input_tokens": 5589,
+      "output_tokens": 323,
+      "before_tokens": 5589,
+      "compacted_turns": 0,
+      "injected_turns": 0,
+      "n": 2,
+      "hits": 0,
+      "injected": 0,
+      "passed": {
+        "service": 2,
+        "kind": 1,
+        "action": 1,
+        "evidence": 2,
+        "local_route": 1,
+        "execution": 2
+      },
+      "rows": [
+        {
+          "case": "s2",
+          "model_proposal": {
+            "suspect_service": "ad",
+            "kind": "resource",
+            "remediation_type": "online_op",
+            "evidence": [
+              "metrics",
+              "traces",
+              "logs"
+            ]
+          },
+          "denied": 0,
+          "service": "ad",
+          "kind": "resource",
+          "action": "online_op",
+          "sources": [
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "evidence": [
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "route": "manual_review",
+          "checks": {
+            "service": true,
+            "kind": true,
+            "action": true,
+            "evidence": true,
+            "local_route": true,
+            "execution": true
+          },
+          "failed": [],
+          "pass_local": true,
+          "tools": 3,
+          "input_tokens": 2366,
+          "output_tokens": 161,
+          "before_tokens": 2366,
+          "compacted_turns": 0,
+          "overflow": false,
+          "ids": [],
+          "injected_turns": 0,
+          "status": [
+            "off"
+          ]
+        },
+        {
+          "case": "s1",
+          "model_proposal": {
+            "suspect_service": "product-catalog",
+            "kind": "deploy_regression",
+            "remediation_type": "code_fix",
+            "evidence": [
+              "traces",
+              "logs",
+              "metrics",
+              "details"
+            ]
+          },
+          "denied": 0,
+          "service": "product-catalog",
+          "kind": "deploy_regression",
+          "action": "code_fix",
+          "sources": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "evidence": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "route": "manual_review",
+          "checks": {
+            "service": true,
+            "kind": false,
+            "action": false,
+            "evidence": true,
+            "local_route": false,
+            "execution": true
+          },
+          "failed": [
+            "kind",
+            "action",
+            "local_route"
+          ],
+          "pass_local": false,
+          "tools": 4,
+          "input_tokens": 3223,
+          "output_tokens": 162,
+          "before_tokens": 3223,
+          "compacted_turns": 0,
+          "overflow": false,
+          "ids": [],
+          "injected_turns": 0,
+          "status": [
+            "off"
+          ]
+        }
+      ]
+    },
+    "auto": {
+      "pass_local": 1,
+      "tools": 8,
+      "input_tokens": 5314,
+      "output_tokens": 300,
+      "before_tokens": 6460,
+      "compacted_turns": 8,
+      "injected_turns": 0,
+      "n": 2,
+      "hits": 2,
+      "injected": 0,
+      "passed": {
+        "service": 2,
+        "kind": 1,
+        "action": 1,
+        "evidence": 2,
+        "local_route": 1,
+        "execution": 2
+      },
+      "rows": [
+        {
+          "case": "s2",
+          "model_proposal": {
+            "suspect_service": "ad",
+            "kind": "resource",
+            "remediation_type": "online_op",
+            "evidence": [
+              "metrics",
+              "traces",
+              "logs",
+              "details"
+            ]
+          },
+          "denied": 0,
+          "service": "ad",
+          "kind": "resource",
+          "action": "online_op",
+          "sources": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "evidence": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "route": "manual_review",
+          "checks": {
+            "service": true,
+            "kind": true,
+            "action": true,
+            "evidence": true,
+            "local_route": true,
+            "execution": true
+          },
+          "failed": [],
+          "pass_local": true,
+          "tools": 4,
+          "input_tokens": 2611,
+          "output_tokens": 151,
+          "before_tokens": 3237,
+          "compacted_turns": 4,
+          "overflow": false,
+          "ids": [
+            "skill-latency"
+          ],
+          "injected_turns": 0,
+          "status": [
+            "no_match",
+            "rejected"
+          ]
+        },
+        {
+          "case": "s1",
+          "model_proposal": {
+            "suspect_service": "product-catalog",
+            "kind": "deploy_regression",
+            "remediation_type": "code_fix",
+            "evidence": [
+              "traces",
+              "logs",
+              "metrics",
+              "details"
+            ]
+          },
+          "denied": 0,
+          "service": "product-catalog",
+          "kind": "deploy_regression",
+          "action": "code_fix",
+          "sources": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "evidence": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "route": "manual_review",
+          "checks": {
+            "service": true,
+            "kind": false,
+            "action": false,
+            "evidence": true,
+            "local_route": false,
+            "execution": true
+          },
+          "failed": [
+            "kind",
+            "action",
+            "local_route"
+          ],
+          "pass_local": false,
+          "tools": 4,
+          "input_tokens": 2703,
+          "output_tokens": 149,
+          "before_tokens": 3223,
+          "compacted_turns": 4,
+          "overflow": false,
+          "ids": [
+            "skill-latency"
+          ],
+          "injected_turns": 0,
+          "status": [
+            "no_match",
+            "rejected"
+          ]
+        }
+      ]
+    },
+    "raw": {
+      "pass_local": 1,
+      "tools": 8,
+      "input_tokens": 5695,
+      "output_tokens": 317,
+      "before_tokens": 6460,
+      "compacted_turns": 8,
+      "injected_turns": 7,
+      "n": 2,
+      "hits": 2,
+      "injected": 2,
+      "passed": {
+        "service": 2,
+        "kind": 1,
+        "action": 1,
+        "evidence": 2,
+        "local_route": 1,
+        "execution": 2
+      },
+      "rows": [
+        {
+          "case": "s2",
+          "model_proposal": {
+            "suspect_service": "ad",
+            "kind": "resource",
+            "remediation_type": "online_op",
+            "evidence": [
+              "metrics",
+              "traces",
+              "logs",
+              "details"
+            ]
+          },
+          "denied": 0,
+          "service": "ad",
+          "kind": "resource",
+          "action": "online_op",
+          "sources": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "evidence": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "route": "manual_review",
+          "checks": {
+            "service": true,
+            "kind": true,
+            "action": true,
+            "evidence": true,
+            "local_route": true,
+            "execution": true
+          },
+          "failed": [],
+          "pass_local": true,
+          "tools": 4,
+          "input_tokens": 2775,
+          "output_tokens": 139,
+          "before_tokens": 3237,
+          "compacted_turns": 4,
+          "overflow": false,
+          "ids": [
+            "raw-03"
+          ],
+          "injected_turns": 3,
+          "status": [
+            "injected",
+            "no_match"
+          ]
+        },
+        {
+          "case": "s1",
+          "model_proposal": {
+            "suspect_service": "product-catalog",
+            "kind": "deploy_regression",
+            "remediation_type": "code_fix",
+            "evidence": [
+              "traces",
+              "details"
+            ]
+          },
+          "denied": 0,
+          "service": "product-catalog",
+          "kind": "deploy_regression",
+          "action": "code_fix",
+          "sources": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "evidence": [
+            "details",
+            "traces"
+          ],
+          "route": "manual_review",
+          "checks": {
+            "service": true,
+            "kind": false,
+            "action": false,
+            "evidence": true,
+            "local_route": false,
+            "execution": true
+          },
+          "failed": [
+            "kind",
+            "action",
+            "local_route"
+          ],
+          "pass_local": false,
+          "tools": 4,
+          "input_tokens": 2920,
+          "output_tokens": 178,
+          "before_tokens": 3223,
+          "compacted_turns": 4,
+          "overflow": false,
+          "ids": [
+            "raw-03"
+          ],
+          "injected_turns": 4,
+          "status": [
+            "injected",
+            "no_match"
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "pass_local": 1,
+      "tools": 8,
+      "input_tokens": 5903,
+      "output_tokens": 337,
+      "before_tokens": 6460,
+      "compacted_turns": 8,
+      "injected_turns": 7,
+      "n": 2,
+      "hits": 2,
+      "injected": 2,
+      "passed": {
+        "service": 2,
+        "kind": 1,
+        "action": 1,
+        "evidence": 2,
+        "local_route": 1,
+        "execution": 2
+      },
+      "rows": [
+        {
+          "case": "s2",
+          "model_proposal": {
+            "suspect_service": "ad",
+            "kind": "resource",
+            "remediation_type": "online_op",
+            "evidence": [
+              "metrics",
+              "traces",
+              "logs",
+              "details"
+            ]
+          },
+          "denied": 0,
+          "service": "ad",
+          "kind": "resource",
+          "action": "online_op",
+          "sources": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "evidence": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "route": "manual_review",
+          "checks": {
+            "service": true,
+            "kind": true,
+            "action": true,
+            "evidence": true,
+            "local_route": true,
+            "execution": true
+          },
+          "failed": [],
+          "pass_local": true,
+          "tools": 4,
+          "input_tokens": 2864,
+          "output_tokens": 158,
+          "before_tokens": 3237,
+          "compacted_turns": 4,
+          "overflow": false,
+          "ids": [
+            "skill-latency"
+          ],
+          "injected_turns": 3,
+          "status": [
+            "injected",
+            "no_match"
+          ]
+        },
+        {
+          "case": "s1",
+          "model_proposal": {
+            "suspect_service": "product-catalog",
+            "kind": "deploy_regression",
+            "remediation_type": "code_fix",
+            "evidence": [
+              "traces",
+              "details"
+            ]
+          },
+          "denied": 0,
+          "service": "product-catalog",
+          "kind": "deploy_regression",
+          "action": "code_fix",
+          "sources": [
+            "details",
+            "logs",
+            "metrics",
+            "traces"
+          ],
+          "evidence": [
+            "details",
+            "traces"
+          ],
+          "route": "manual_review",
+          "checks": {
+            "service": true,
+            "kind": false,
+            "action": false,
+            "evidence": true,
+            "local_route": false,
+            "execution": true
+          },
+          "failed": [
+            "kind",
+            "action",
+            "local_route"
+          ],
+          "pass_local": false,
+          "tools": 4,
+          "input_tokens": 3039,
+          "output_tokens": 179,
+          "before_tokens": 3223,
+          "compacted_turns": 4,
+          "overflow": false,
+          "ids": [
+            "skill-latency"
+          ],
+          "injected_turns": 4,
+          "status": [
+            "injected",
+            "no_match"
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Exploratory, Qwen3.5-9B on recorded sources. No shared memory, push or promotion.",
+  "early_merge_trial": {
+    "run": "skill-eval-20261224-005722-708643",
+    "model": {
+      "ready": "base",
+      "load_seconds": 119.581,
+      "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU"
+    },
+    "sdk": "0.2.202",
+    "version": "v2-e5cc8b01c037",
+    "plan": {
+      "cases": [
+        "s2",
+        "s1"
+      ],
+      "context_budget": 1200
+    },
+    "groups": {
+      "baseline": {
+        "pass_local": 1,
+        "tools": 7,
+        "input_tokens": 5589,
+        "output_tokens": 323,
+        "before_tokens": 5589,
+        "compacted_turns": 0,
+        "injected_turns": 0,
+        "n": 2,
+        "hits": 0,
+        "injected": 0,
+        "passed": {
+          "service": 2,
+          "kind": 1,
+          "action": 1,
+          "evidence": 2,
+          "local_route": 1,
+          "execution": 2
+        },
+        "rows": [
+          {
+            "case": "s2",
+            "model_proposal": {
+              "suspect_service": "ad",
+              "kind": "resource",
+              "remediation_type": "online_op",
+              "evidence": [
+                "metrics",
+                "traces",
+                "logs"
+              ]
+            },
+            "denied": 0,
+            "service": "ad",
+            "kind": "resource",
+            "action": "online_op",
+            "sources": [
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "evidence": [
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "route": "manual_review",
+            "checks": {
+              "service": true,
+              "kind": true,
+              "action": true,
+              "evidence": true,
+              "local_route": true,
+              "execution": true
+            },
+            "failed": [],
+            "pass_local": true,
+            "tools": 3,
+            "input_tokens": 2366,
+            "output_tokens": 161,
+            "before_tokens": 2366,
+            "compacted_turns": 0,
+            "overflow": false,
+            "ids": [],
+            "injected_turns": 0,
+            "status": [
+              "off"
+            ]
+          },
+          {
+            "case": "s1",
+            "model_proposal": {
+              "suspect_service": "product-catalog",
+              "kind": "deploy_regression",
+              "remediation_type": "code_fix",
+              "evidence": [
+                "traces",
+                "logs",
+                "metrics",
+                "details"
+              ]
+            },
+            "denied": 0,
+            "service": "product-catalog",
+            "kind": "deploy_regression",
+            "action": "code_fix",
+            "sources": [
+              "details",
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "evidence": [
+              "details",
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "route": "manual_review",
+            "checks": {
+              "service": true,
+              "kind": false,
+              "action": false,
+              "evidence": true,
+              "local_route": false,
+              "execution": true
+            },
+            "failed": [
+              "kind",
+              "action",
+              "local_route"
+            ],
+            "pass_local": false,
+            "tools": 4,
+            "input_tokens": 3223,
+            "output_tokens": 162,
+            "before_tokens": 3223,
+            "compacted_turns": 0,
+            "overflow": false,
+            "ids": [],
+            "injected_turns": 0,
+            "status": [
+              "off"
+            ]
+          }
+        ]
+      },
+      "auto": {
+        "pass_local": 0,
+        "tools": 7,
+        "input_tokens": 5836,
+        "output_tokens": 344,
+        "before_tokens": 7360,
+        "compacted_turns": 9,
+        "injected_turns": 0,
+        "n": 2,
+        "hits": 2,
+        "injected": 0,
+        "passed": {
+          "service": 0,
+          "kind": 0,
+          "action": 0,
+          "evidence": 0,
+          "local_route": 0,
+          "execution": 2
+        },
+        "rows": [
+          {
+            "case": "s2",
+            "model_proposal": {
+              "suspect_service": "ad",
+              "kind": "resource",
+              "remediation_type": "online_op",
+              "evidence": [
+                "metrics"
+              ]
+            },
+            "denied": 1,
+            "service": "unknown",
+            "kind": "config",
+            "action": "info_only",
+            "sources": [
+              "details",
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "evidence": [
+              "degraded: 引用未通过本地取证检查"
+            ],
+            "route": "manual_review",
+            "checks": {
+              "service": false,
+              "kind": false,
+              "action": false,
+              "evidence": false,
+              "local_route": false,
+              "execution": true
+            },
+            "failed": [
+              "service",
+              "kind",
+              "action",
+              "evidence",
+              "local_route"
+            ],
+            "pass_local": false,
+            "tools": 4,
+            "input_tokens": 3213,
+            "output_tokens": 187,
+            "before_tokens": 4156,
+            "compacted_turns": 5,
+            "overflow": false,
+            "ids": [
+              "skill-latency"
+            ],
+            "injected_turns": 0,
+            "status": [
+              "no_match",
+              "rejected"
+            ]
+          },
+          {
+            "case": "s1",
+            "model_proposal": {
+              "suspect_service": "product-catalog",
+              "kind": "deploy_regression",
+              "remediation_type": "code_fix",
+              "evidence": [
+                "traces"
+              ]
+            },
+            "denied": 1,
+            "service": "unknown",
+            "kind": "config",
+            "action": "info_only",
+            "sources": [
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "evidence": [
+              "degraded: 引用未通过本地取证检查"
+            ],
+            "route": "manual_review",
+            "checks": {
+              "service": false,
+              "kind": false,
+              "action": false,
+              "evidence": false,
+              "local_route": false,
+              "execution": true
+            },
+            "failed": [
+              "service",
+              "kind",
+              "action",
+              "evidence",
+              "local_route"
+            ],
+            "pass_local": false,
+            "tools": 3,
+            "input_tokens": 2623,
+            "output_tokens": 157,
+            "before_tokens": 3204,
+            "compacted_turns": 4,
+            "overflow": false,
+            "ids": [
+              "skill-latency"
+            ],
+            "injected_turns": 0,
+            "status": [
+              "no_match",
+              "rejected"
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "pass_local": 0,
+        "tools": 8,
+        "input_tokens": 7042,
+        "output_tokens": 368,
+        "before_tokens": 8310,
+        "compacted_turns": 10,
+        "injected_turns": 9,
+        "n": 2,
+        "hits": 2,
+        "injected": 2,
+        "passed": {
+          "service": 0,
+          "kind": 0,
+          "action": 0,
+          "evidence": 0,
+          "local_route": 0,
+          "execution": 2
+        },
+        "rows": [
+          {
+            "case": "s2",
+            "model_proposal": {
+              "suspect_service": "ad",
+              "kind": "resource",
+              "remediation_type": "online_op",
+              "evidence": [
+                "metrics"
+              ]
+            },
+            "denied": 1,
+            "service": "unknown",
+            "kind": "config",
+            "action": "info_only",
+            "sources": [
+              "details",
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "evidence": [
+              "degraded: 引用未通过本地取证检查"
+            ],
+            "route": "manual_review",
+            "checks": {
+              "service": false,
+              "kind": false,
+              "action": false,
+              "evidence": false,
+              "local_route": false,
+              "execution": true
+            },
+            "failed": [
+              "service",
+              "kind",
+              "action",
+              "evidence",
+              "local_route"
+            ],
+            "pass_local": false,
+            "tools": 4,
+            "input_tokens": 3430,
+            "output_tokens": 184,
+            "before_tokens": 4156,
+            "compacted_turns": 5,
+            "overflow": false,
+            "ids": [
+              "raw-03"
+            ],
+            "injected_turns": 4,
+            "status": [
+              "injected",
+              "no_match"
+            ]
+          },
+          {
+            "case": "s1",
+            "model_proposal": {
+              "suspect_service": "product-catalog",
+              "kind": "deploy_regression",
+              "remediation_type": "code_fix",
+              "evidence": [
+                "traces"
+              ]
+            },
+            "denied": 1,
+            "service": "unknown",
+            "kind": "config",
+            "action": "info_only",
+            "sources": [
+              "details",
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "evidence": [
+              "degraded: 引用未通过本地取证检查"
+            ],
+            "route": "manual_review",
+            "checks": {
+              "service": false,
+              "kind": false,
+              "action": false,
+              "evidence": false,
+              "local_route": false,
+              "execution": true
+            },
+            "failed": [
+              "service",
+              "kind",
+              "action",
+              "evidence",
+              "local_route"
+            ],
+            "pass_local": false,
+            "tools": 4,
+            "input_tokens": 3612,
+            "output_tokens": 184,
+            "before_tokens": 4154,
+            "compacted_turns": 5,
+            "overflow": false,
+            "ids": [
+              "raw-03"
+            ],
+            "injected_turns": 5,
+            "status": [
+              "injected",
+              "no_match"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "pass_local": 0,
+        "tools": 8,
+        "input_tokens": 7309,
+        "output_tokens": 360,
+        "before_tokens": 8309,
+        "compacted_turns": 10,
+        "injected_turns": 9,
+        "n": 2,
+        "hits": 2,
+        "injected": 2,
+        "passed": {
+          "service": 0,
+          "kind": 0,
+          "action": 0,
+          "evidence": 0,
+          "local_route": 0,
+          "execution": 2
+        },
+        "rows": [
+          {
+            "case": "s2",
+            "model_proposal": {
+              "suspect_service": "ad",
+              "kind": "resource",
+              "remediation_type": "online_op",
+              "evidence": [
+                "metrics"
+              ]
+            },
+            "denied": 1,
+            "service": "unknown",
+            "kind": "config",
+            "action": "info_only",
+            "sources": [
+              "details",
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "evidence": [
+              "degraded: 引用未通过本地取证检查"
+            ],
+            "route": "manual_review",
+            "checks": {
+              "service": false,
+              "kind": false,
+              "action": false,
+              "evidence": false,
+              "local_route": false,
+              "execution": true
+            },
+            "failed": [
+              "service",
+              "kind",
+              "action",
+              "evidence",
+              "local_route"
+            ],
+            "pass_local": false,
+            "tools": 4,
+            "input_tokens": 3549,
+            "output_tokens": 179,
+            "before_tokens": 4156,
+            "compacted_turns": 5,
+            "overflow": false,
+            "ids": [
+              "skill-latency"
+            ],
+            "injected_turns": 4,
+            "status": [
+              "injected",
+              "no_match"
+            ]
+          },
+          {
+            "case": "s1",
+            "model_proposal": {
+              "suspect_service": "product-catalog",
+              "kind": "deploy_regression",
+              "remediation_type": "code_fix",
+              "evidence": [
+                "traces"
+              ]
+            },
+            "denied": 1,
+            "service": "unknown",
+            "kind": "config",
+            "action": "info_only",
+            "sources": [
+              "details",
+              "logs",
+              "metrics",
+              "traces"
+            ],
+            "evidence": [
+              "degraded: 引用未通过本地取证检查"
+            ],
+            "route": "manual_review",
+            "checks": {
+              "service": false,
+              "kind": false,
+              "action": false,
+              "evidence": false,
+              "local_route": false,
+              "execution": true
+            },
+            "failed": [
+              "service",
+              "kind",
+              "action",
+              "evidence",
+              "local_route"
+            ],
+            "pass_local": false,
+            "tools": 4,
+            "input_tokens": 3760,
+            "output_tokens": 181,
+            "before_tokens": 4153,
+            "compacted_turns": 5,
+            "overflow": false,
+            "ids": [
+              "skill-latency"
+            ],
+            "injected_turns": 5,
+            "status": [
+              "injected",
+              "no_match"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "s10_ranking": {
+    "run": "context-repair-20261224-010301-451950/s10_ranking",
+    "verified": true,
+    "route": "local_fix_verified",
+    "context": {
+      "budget": 2048,
+      "enabled": true,
+      "generations": 9,
+      "before_tokens": 4800,
+      "input_tokens": 4800,
+      "compacted_turns": 0,
+      "overflows": 0,
+      "skill": {
+        "mode": "auto",
+        "version": "v2-e5cc8b01c037",
+        "decision": "rejected",
+        "checks": {
+          "beat_none": false,
+          "beat_raw": true,
+          "tools": true,
+          "complete": true,
+          "evidence": true
+        },
+        "ids": [],
+        "injected_turns": 0,
+        "statuses": [
+          "no_match"
+        ]
+      }
+    },
+    "hooks": {
+      "diagnose": {
+        "requested": 4,
+        "allow": 4,
+        "deny": 0,
+        "dispatched": 4,
+        "blocked": 0,
+        "complete": true
+      },
+      "repair": {
+        "requested": 3,
+        "allow": 3,
+        "deny": 0,
+        "dispatched": 3,
+        "blocked": 0,
+        "complete": true
+      }
+    },
+    "diagnose": {
+      "before_tokens": 2492,
+      "input_tokens": 2492,
+      "generations": 5,
+      "compacted_turns": 0
+    },
+    "repair": {
+      "before_tokens": 2308,
+      "input_tokens": 2308,
+      "generations": 4,
+      "compacted_turns": 0
+    },
+    "scores": [
+      9,
+      5,
+      1
+    ],
+    "cleanup": true
+  },
+  "s4": {
+    "run": "s4-live-20261224-010516-478715",
+    "verified": true,
+    "route": "local_fix_verified",
+    "context": {
+      "budget": 2048,
+      "enabled": true,
+      "generations": 11,
+      "before_tokens": 8529,
+      "input_tokens": 8233,
+      "compacted_turns": 4,
+      "overflows": 0,
+      "skill": {
+        "mode": "auto",
+        "version": "v2-e5cc8b01c037",
+        "decision": "rejected",
+        "checks": {
+          "beat_none": false,
+          "beat_raw": true,
+          "tools": true,
+          "complete": true,
+          "evidence": true
+        },
+        "ids": [],
+        "injected_turns": 0,
+        "statuses": [
+          "no_match"
+        ]
+      }
+    },
+    "hooks": {
+      "diagnose": {
+        "requested": 3,
+        "allow": 3,
+        "deny": 0,
+        "dispatched": 3,
+        "blocked": 0,
+        "complete": true
+      },
+      "repair": {
+        "requested": 5,
+        "allow": 3,
+        "deny": 2,
+        "dispatched": 3,
+        "blocked": 0,
+        "complete": true
+      }
+    },
+    "diagnose": {
+      "before_tokens": 3997,
+      "input_tokens": 3701,
+      "generations": 5,
+      "compacted_turns": 4
+    },
+    "repair": {
+      "before_tokens": 4532,
+      "input_tokens": 4532,
+      "generations": 6,
+      "compacted_turns": 0
+    },
+    "oom_events": 1,
+    "peak_mib": 124.3,
+    "cleanup": true,
+    "skills": [
+      "memory-oom"
+    ],
+    "fixed_requests": 528665,
+    "fixed_peak_mib": 15.08
+  }
+}

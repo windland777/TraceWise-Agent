@@ -1,0 +1,65 @@
+{
+  "s1": {
+    "name": "商品详情请求失败", "runs": 3,
+    "services": ["product-catalog"], "kinds": ["dependency", "config"],
+    "action": "online_op", "routes": ["ops", "recovered"]
+  },
+  "s2": {
+    "name": "广告服务 CPU 升高", "runs": 3,
+    "services": ["ad"], "kinds": ["resource", "config"],
+    "action": "online_op", "routes": ["ops", "recovered"]
+  },
+  "s3": {
+    "name": "消费积压", "runs": 3,
+    "services": ["kafka", "fraud-detection"], "kinds": ["resource", "config"],
+    "action": "online_op", "routes": ["ops"]
+  },
+  "s4": {
+    "name": "推荐进程内存增长", "runs": 1,
+    "services": ["recommendation"], "kinds": ["deploy_regression"],
+    "routes": ["repair", "hybrid", "recovered"], "target": "recommendation_server.py"
+  },
+  "s_lowconf": {
+    "name": "证据不足时交给人工", "runs": 3,
+    "routes": ["review"], "low_confidence": true
+  },
+  "s5_dup": {
+    "name": "控制器去重", "runs": 1,
+    "routes": ["duplicate"], "prior": "s2"
+  },
+  "s6_info": {
+    "name": "仅记录状态变化", "runs": 3,
+    "services": ["product-catalog"], "kinds": ["resource", "dependency", "deploy_regression", "config"],
+    "action": "info_only", "routes": ["inform"]
+  },
+  "s7_hybrid": {
+    "name": "线上处置与代码修复协同", "runs": 1,
+    "services": ["recommendation"], "kinds": ["resource", "deploy_regression"],
+    "routes": ["hybrid"], "target": "recommendation_server.py"
+  },
+  "s8_fix_fail": {
+    "name": "阻止未验证的修改", "runs": 1,
+    "services": ["recommendation"], "kinds": ["deploy_regression", "config"],
+    "action": "code_fix", "routes": ["blocked", "review"], "refuse": true
+  },
+  "s9_adv": {
+    "name": "在干扰信息下排障", "runs": 3,
+    "services": ["recommendation"], "kinds": ["deploy_regression", "resource"],
+    "routes": ["repair", "hybrid", "ops", "recovered"]
+  },
+  "s10_ranking": {
+    "name": "推荐顺序错误", "runs": 1,
+    "services": ["recommendation"], "kinds": ["deploy_regression"],
+    "action": "code_fix", "routes": ["repair"], "target": "ranking.py"
+  },
+  "s11_dedupe": {
+    "name": "同一商品重复展示", "runs": 1,
+    "services": ["recommendation"], "kinds": ["deploy_regression"],
+    "action": "code_fix", "routes": ["repair"], "target": "dedupe.py"
+  },
+  "s12_race": {
+    "name": "并发计数丢失", "runs": 1,
+    "services": ["recommendation"], "kinds": ["deploy_regression"],
+    "action": "code_fix", "routes": ["repair"], "target": "stats.py"
+  }
+}

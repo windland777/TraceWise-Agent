@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceWise Agent · 从告警到诊断</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;background:#f5f7f8;color:#263749;font:16px/1.9 "Microsoft YaHei UI","PingFang SC",sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;background:#112936;color:white;z-index:3}header>div,.layout{width:min(1140px,94%);margin:auto;display:flex;align-items:center}
+header>div{height:59px;gap:14px}header b{font:700 20px Arial}header em{font-style:normal;color:#9ae3d4;font-size:13px;border-left:1px solid #49616c;padding-left:14px}header a{margin-left:auto;color:#e4f4f4;font-size:14px}
+a{color:#016d64;text-decoration:none}a:hover{text-decoration:underline}header i{display:block;width:0;background:#38c3ae;height:3px}
+.layout{align-items:flex-start;gap:42px}nav{position:sticky;top:91px;width:254px;flex-shrink:0;max-height:calc(100vh - 98px);overflow:auto;font-size:14px}nav a{display:flex;gap:10px;align-items:baseline;padding:10px 9px;color:#385066;font-weight:500;line-height:1.55;border-radius:6px}
+nav a span{font:12px Consolas,monospace;color:#788899}nav a.active{color:#006657;background:#dff1ed;font-weight:700}nav a.active span{color:#006657}nav h4{padding:0 9px;font-size:12px;color:#607486;letter-spacing:.09em;margin:7px 0 10px}nav hr{border:0;border-top:1px solid #dce2e7;margin:16px 0}
+main{flex:1;min-width:0;background:white;border-inline:1px solid #e6ebee;padding:38px clamp(20px,4vw,62px) 65px;margin-bottom:35px}
+section{padding:31px 0 36px;border-top:1px solid #dfe8e9}h1,h2,h3{letter-spacing:-.025em;line-height:1.34;color:#132b3d;margin:6px 0 16px}h1{font-size:clamp(26px,3vw,36px)}h2{font-size:26px}p{margin:13px 0}strong{color:#172c40}.intro{font-size:17px;color:#3d5162;margin-bottom:28px}
+.kicker{font:bold 13px/1.4 Arial,sans-serif;letter-spacing:.1em;color:#10746a;margin-bottom:8px}code{background:#ebf2f5;color:#20435b;font: .91em/1.6 Consolas,monospace;padding:2px 5px;border-radius:4px}pre{position:relative;border-radius:9px;overflow:hidden;background:#162d3d}pre code{display:block;overflow:auto;background:none;color:#dcfbf3;padding:17px 72px 17px 17px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:14px}
+pre button{position:absolute;right:9px;top:10px;background:#294555;border:0;color:#fff;font-size:12px}ol,ul{padding-left:23px}li{margin:11px 0}li::marker{color:#057766;font-weight:600}
+.wide{overflow:auto}table{width:100%;border-collapse:collapse;line-height:1.6;font-size:14px;margin:12px 0}table th,table td{padding:10px;text-align:left;border-bottom:1px solid #dce5e8}th{color:#446070;background:#f1f6f8}td:first-child{min-width:80px}
+details{background:#edf7f5;border-left:3px solid #198b7f;padding:12px 17px;margin-top:24px;font-size:15px;border-radius:0 5px 5px 0}summary{cursor:pointer;color:#125e55;font-weight:bold}details p{margin-bottom:0}
+.lab{margin:23px 0;padding:18px 20px;border:1px solid #d1e0e6;border-radius:11px;box-shadow:0 4px 14px #24495e08}
+.row,.switch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;line-height:1.6}.switch{justify-content:start;margin:12px 0}.row b{font-size:17px}small,label{color:#617487;font-size:13px}
+button,select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid #cfdee5;border-radius:6px;cursor:pointer;background:white;color:#1e4e5c}button.on{background:#146e65;border-color:#146e65;color:white}button:hover,select:hover{border-color:#137e72}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fea534}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stats div{background:#f6f9fa;border-radius:5px;padding:7px 12px}.stats b{display:block;line-height:1.4;font-size:21px;font-variant-numeric:tabular-nums}
+svg{width:100%;display:block;margin-top:7px}svg text{font:13px Arial,sans-serif;fill:#587185}input{width:100%;margin:12px 0;accent-color:#00786c;cursor:pointer}
+.grid{display:grid;grid-template-columns:2.35fr 1fr 1fr .8fr;gap:8px;margin:15px 0}.grid>*{min-width:0}select{display:block;width:100%;font-size:14px;height:37px;padding:6px 3px}.route{background:#eff5f6;padding:9px 11px;font-size:14px;border-radius:5px}
+.ok{color:#047366}.bad{color:#b04325}.decision{table-layout:fixed}.decision th:first-child{width:21%}.decision th:last-child{width:14%}.decision td{font-variant-numeric:tabular-nums}#explain{font-size:14px;color:#355668}.foot{margin-top:15px;font-size:14px;color:#18445c}
+@media(max-width:970px){.layout{gap:14px}nav{width:215px}main{padding-inline:24px}.grid{grid-template-columns:2fr 1fr}}
+@media(max-width:800px){.layout{width:100%;display:block}nav{width:auto;position:static;display:flex;overflow:auto;gap:6px;padding:6px}nav h4,nav hr{display:none}nav a{white-space:nowrap;background:#fff}main{border:none;padding:26px 16px}header b{font-size:17px}header em{font-size:12px;padding-left:8px}header a{font-size:13px}header>div{gap:9px}.lab{padding:12px 10px}.stats b{font-size:16px}.stats div{padding:6px}.stats small{font-size:12px}td,th,table td,table th{padding:7px 4px;font-size:13px}td:first-child{min-width:48px}.decision th:last-child{width:16%}h2{font-size:23px}body{font-size:15px}pre code{font-size:13px}.intro{font-size:16px}}
+@media print{nav,header,button,input{display:none!important}main{padding:0;border:none}.layout{display:block}.lab,pre,tr{break-inside:avoid}pre code{color:#132b3d}body{background:white;font-size:12pt}}
+</style>
+<header><div><b>TraceWise Agent</b><em>实操课</em><a href="#score">工单判分 ↗</a></div><i id="progress"></i></header>
+<div class="layout">
+<nav><h4>学习路径 · 09 课</h4><a href="#c1"><span>01</span>先看哪一个数字</a><a href="#c2"><span>02</span>从现象追到代码</a><a href="#c3"><span>03</span>看懂两个 Agent 怎么接力</a><a href="#c4"><span>04</span>为什么前两次修改都被拦了</a><a href="#c5"><span>05</span>自己运行一次验收</a><a href="#c6"><span>06</span>找对服务为什么还会失败</a><a href="#c7"><span>07</span>亲手算出 88%</a><a href="#c8"><span>08</span>什么时候该查历史工单</a><a href="#c9"><span>09</span>合上代码，试着讲给别人听</a><hr><h4>互动练习</h4><a href="#plot">容器内存采样</a><a href="#score">逐项检查决策</a></nav>
+<main><div class="kicker">TRACEWISE　/　故障诊断</div><h1>从一条内存告警学会 TraceWise</h1><div class="intro"><p>你在值班。系统刚发来一条告警，“推荐服务因内存不足退出”。同事说，把它重启一下就好了。你会怎么确认问题真的解决了？</p>
+<p>先带着这个问题看实验。读完后，你应该能在终端展示一次故障，指出模型做了哪几个决定，再亲手算出一张工单为什么通过或失败。</p>
+</div>
+<section id="c1"><div class="kicker">第 01 课</div><h2>先看哪一个数字</h2><p>在 <code>TraceWise-Agent</code> 文件夹的空白处右键，选择“在终端中打开”。输入下面这一行，按回车。只需要 Python 3.10 及以上环境，第一次学可以把显卡和 Docker 都关着。</p>
+<pre><code class="language-powershell">python -X utf8 demo.py
+</code></pre>
+<p>看到“推荐服务内存告警 / 离线回放”，说明你打开了一次已经记录好的实验。<code>python</code> 是运行程序的工具，<code>demo.py</code> 是要运行的文件，<code>-X utf8</code> 让终端按 UTF-8 处理中文。如果提示找不到文件，输入 <code>Get-Location</code> 检查当前目录，输入 <code>Get-ChildItem demo.py</code> 确认文件在这里。</p>
+<p><strong>先只看第一行结果。</strong> 内存从 17.68 MiB 升到 123.20 MiB，容器上限是 128 MiB。你可能马上发现一个疑点，123.20 还没到 128，怎么就退出了？</p>
+<p>程序大约每两秒拍一次快照。两次拍照之间，内存还在增长。能直接说明容器被内存限制终止的证据是 Docker 记录的 <code>OOMKilled=true</code> 和一次 <code>oom</code> 事件。退出码 137 也和这次终止一致，单看 137 仍可能是别的强制终止原因。</p>
+
+<div class="lab" id="plot">
+<div class="row"><b>容器的内存变化</b><small>Docker 实测 · 离线回放</small></div>
+<div class="switch"><button id="leak" class="on">故障容器</button><button id="fixed">修复容器</button></div>
+<div class="stats" id="stats"></div>
+<svg viewBox="0 0 660 168" id="chart" role="img" aria-label="从容器启动到采样时刻的内存曲线"></svg>
+<input id="sample" aria-label="按时间查看采样点" type="range" min="0" value="0">
+<div class="row"><small id="time"></small><small>拖动滑块逐点查看</small></div>
+</div><p><strong>动手查一项。</strong> 打开 <code>reports/s4.json</code>，搜索 <code>&quot;leak&quot;</code>。<code>samples</code> 的每一行依次记录采样时间、内存 MiB、内部调用累计次数、保存的商品 ID 数。对比第一行和后面的行，看看后两列是什么关系。</p>
+<details><summary>自测　只看到退出码 137，可以判定内存不足吗？</summary><p>还要核实 OOMKilled 标记和 OOM 事件。单独的退出码也可能来自其他强制终止。</p></details></section><section id="c2"><div class="kicker">第 02 课</div><h2>从现象追到代码</h2><p>想象推荐服务有一个最近浏览列表。每处理一次演练请求，它会收到三个商品 ID，并把三个都记下来。假设今天先后来了三次请求，记录条数会从 0 变为 3、6、9。照这样运行下去，历史越长，进程就要为它保留越多内存。</p>
+<p>这能解释为什么重启后内存会降下来，却不能保证后面不再增长。要判断猜想是否靠谱，需要把三个问题分开。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+  <th>你想知道什么</th>
+  <th>调用哪个工具</th>
+  <th>证据能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>内存是突然升高还是持续增长</td>
+  <td><code>inspect(metrics)</code></td>
+  <td>内存和历史 ID 数随内部调用一起增长，值得继续查历史记录</td>
+</tr>
+<tr>
+  <td>进程真的因为内存退出了吗</td>
+  <td><code>inspect(container)</code></td>
+  <td>128 MiB 限额、OOM 事件、退出状态相互印证</td>
+</tr>
+<tr>
+  <td>哪一段逻辑可能长期占用内存</td>
+  <td><code>inspect(deploy)</code></td>
+  <td>从运行镜像追到服务提交 <code>ae6d209</code>，再查目标文件的变更 <code>d0d4e59</code>，发现历史列表不再限制长度</td>
+</tr>
+</tbody>
+</table></div>
+<p>运行服务的提交和最后改动该文件的提交可以不同。打个比方，今天发布了一整个网站，但出问题的文件可能是上周改的。诊断 Agent 可以看到文件变更，因此它有具体的代码线索。</p>
+<p><strong>先做预测。</strong> 如果把历史容器换为最多保留 999 条的队列，再放入第 1,000 条，会发生什么？最早的一条离开，最新的一条保留，长度仍是 999。这样既控制了容量，也保留了最近记录的顺序和重复项。简单清空列表会破坏这个业务约束。</p>
+<details><summary>自测　记录总数固定以后，为什么还要测业务行为？</summary><p>清空记录也不会增长，但会丢掉本应保留的最近商品。检查容量后还要验证顺序、重复项和推荐逻辑。</p></details></section><section id="c3"><div class="kicker">第 03 课</div><h2>看懂两个 Agent 怎么接力</h2><p>把模型想成同一个人先后进入两个独立的工作间。第一间里可以看监控和变更，第二间里只能动工单允许修改的文件。两个工作间有自己的对话记录和工具权限，背后共用一份 Qwen3.5-9B 权重。</p>
+<p><strong>先认清三个词。</strong> 模型发出的请求叫工具调用。程序实际查到的结果叫观察结果（Observation）。负责把结果送回模型、检查权限、决定何时停下来的程序叫控制器。这套围绕模型的执行和约束机制，面试里常称为 Agent Harness。</p>
+<ol>
+<li><strong>诊断会话</strong> 看到告警和可用的工具。它先选择查指标，程序返回内存和计数。模型根据刚读到的内容继续请求容器状态、部署变更及历史工单。完成这一轮后才知道下一轮能用哪些证据。</li>
+<li><strong>交接</strong> 时，模型提交服务名、故障类别、处置建议和证据引用。控制器要求至少两个不同的已查来源。模型写了“我查过日志”，却没有对应的工具记录，这条引用不能通过校验。</li>
+<li><strong>修复会话</strong> 得到诊断和授权范围，先读取目标文件，再提出精确替换，最后请求测试。工作目录是隔离副本。控制器还会比对工作目录和故障服务的源码摘要，避免修错对象。</li>
+<li><strong>验收</strong> 由控制器完成。即便模型在最后说 <code>verified=true</code>，也仍要检查实际测试、修改文件、负载运行和健康情况。</li>
+</ol>
+<p>要从源码读这一过程，先打开 <code>runtime/s4_live.py</code>，搜 <code>def demo(</code>。沿着 <code>observe_oom → s.run → report.update</code> 看主线。再打开 <code>runtime/dual_agent.py</code>，找到 <code>async def run(</code>，看 <code>do_diagnose</code> 和 <code>do_fix</code> 如何交接。第一遍先跳过模型加载。</p>
+<details><summary>自测　为什么两个会话能用同一份模型？</summary><p>角色边界来自各自的系统指令、上下文、会话标识和工具权限。模型权重可以共享。</p></details></section><section id="c4"><div class="kicker">第 04 课</div><h2>为什么前两次修改都被拦了</h2><p>一次工具请求要经过三步。<code>generation</code> 是模型想做什么，<code>pre_tool_use</code> 是 Hook 是否允许，<code>tool</code> 才表示程序确实执行了操作。拿同一个 <code>tool_use_id</code> 对照后两步，就能避免把“模型提议过”误说成“已经做了”。</p>
+<p>下面的行号对应随库回放那一单的本机 <code>events.jsonl</code>。无需打开完整日志，<code>reports/s4.json</code> 的 <code>denied</code> 和 <code>tools</code> 也能看到关键行号。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+  <th>行号</th>
+  <th>发生了什么</th>
+  <th>为什么重要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>23</td>
+  <td>修复会话读取授权文件</td>
+  <td>模型知道了当前文件内容</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td>第一次提议的容量为 1,000，Hook 拒绝</td>
+  <td>契约要求容量小于 1,000。等于上界也不行</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td>第二次替换仍被拒绝</td>
+  <td>模型以为第一次修改已写入，提供的待替换文本在真实文件里找不到</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td>基于真实文件内容写入有界队列，容量 999</td>
+  <td>整个过程中只有这一次编辑实际生效</td>
+</tr>
+<tr>
+  <td>33</td>
+  <td>执行回归测试</td>
+  <td>程序提供独立的检查结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>你可以从 <code>runtime/dual_hooks.py</code> 的 <code>ToolGate.pre_tool_use</code> 开始，接着看 <code>consume</code> 如何消费授权。文件能改成什么样，由 <code>runtime/s4_repair.py</code> 的 <code>_validate</code> 用 Python 语法树检查。语法树能区分“增加一个有界队列”和“顺手改掉其他业务逻辑”。</p>
+<p><strong>小练习。</strong> 试着用一句话解释拒绝第二次编辑的理由。重点是第一次请求被拦下后，磁盘内容没有变化。下一轮必须以已执行的动作和真实文件为准。</p>
+<details><summary>自测　Hook 拒绝了两次编辑，实际写了几次文件？</summary><p>一次。检查第 30 行工具执行记录。第 25 和 27 行只记录了拒绝。</p></details></section><section id="c5"><div class="kicker">第 05 课</div><h2>自己运行一次验收</h2><p>先做成本最低的一步。在配好环境的这台电脑上，重新执行两项目标测试。它会核对存档的服务文件摘要，再用 pytest 运行测试，不加载模型。</p>
+<pre><code class="language-powershell">$py = '..\aiops-rca-agent\.repro\aiops-rl\Scripts\python.exe'
+&amp; $py -B -X utf8 demo.py --test
+</code></pre>
+<p>第一次预期会有红字。<code>test_memory_is_bounded</code> 连续调用 5,000 次，要求新增的历史记录少于 1,000 条。第一次新增 5,000 条，显示 <code>1 failed, 1 passed</code>。应用补丁后只新增了 999 条，显示 <code>2 passed</code>。这里的每次测试调用传入一个 ID，与前面容器的三个 ID 负载不同。</p>
+<p>再看随库实验中的三道检查。面试时要说清楚每个数字是在什么环境测出来的。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+  <th>检查</th>
+  <th>触发故障时</th>
+  <th>应用补丁后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>目标测试</td>
+  <td>通过 1/2</td>
+  <td>通过 2/2</td>
+</tr>
+<tr>
+  <td>完整服务测试</td>
+  <td>通过 3/11</td>
+  <td>通过 4/11，仍有 7 项无关失败，无新增失败</td>
+</tr>
+<tr>
+  <td>Docker 独立负载</td>
+  <td>采样峰值 123.20 MiB，记录 1 次 OOM</td>
+  <td>累计 524,895 次内部调用，采样峰值 15.44 MiB，观测期内 0 次 OOM</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个测试容器首次启动的内存上限和负载参数相同。这里统计的是进程内部函数调用，不能换算成生产环境的用户数或对外吞吐量。测试只覆盖有限时间，不能承诺永不泄漏。</p>
+<p><strong>现场另跑的一单。</strong> 在这台电脑上，可以直接读一次独立实测的执行记录。下面的命令只读已有结果。</p>
+<pre><code class="language-powershell">python -X utf8 demo.py --run runs/s4-live-20261223-233227-402479
+</code></pre>
+<p>这单有一个有意思的细节。模型一开始把 <code>code_fix</code> 填进了 <code>kind</code>，把“怎么处理”和“出了什么故障”混在了一起。结构校验没有接受这个回答。它在同一会话重试后提交了 <code>deploy_regression</code>，随后进入修复。对照 <code>events.jsonl</code> 第 15 至 20 行和第 27、29、32 行，你可以分别看到诊断纠错、两次拒绝及一次真正写入。</p>
+<p>这次故障容器采样峰值 127.5 MiB，修复容器累计 531,662 次内部调用，峰值 14.6 MiB。<code>report.json</code> 中 <code>verified=true</code>，<code>agent_restart</code> 为空。OOM 后为了继续取证，实验程序以较低负载重新启动了服务。不能把这步算成模型自主重启。</p>
+<p>如果想从头亲自做一次，阅读 <code>runtime/README.md</code>。先运行 <code>&amp; $py -B -X utf8 runtime/tw_paths.py</code>。资源齐备后，<code>&amp; $py -B -X utf8 runtime/s4_live.py --memory eval</code> 会在本机启动 9B 和隔离的 Docker 实验，主动触发专用容器内存不足。每次运行都产生独立目录，行号、模型行为和峰值可能变化。缺少本机依赖时继续用 <code>python demo.py</code> 学习。</p>
+<details><summary>自测　为什么测试里只有 4/11 通过，补丁还能验收？</summary><p>目标检查通过，其余七项失败在补丁前就存在。控制器还检查了新增失败、目标文件和相同容器限额下的负载表现。</p></details></section><section id="c6"><div class="kicker">第 06 课</div><h2>找对服务为什么还会失败</h2><p>现在切换到另一组实验。为了比较模型在相同输入下怎么决策，我们让模型从有限的工具、服务和处置选项中选择，把每一步记下来。接下来重算这批记录。这里不会运行刚才的双会话 Docker 实验。</p>
+<pre><code class="language-powershell">python -m eval.run --only s2
+python -m eval.run --only s1
+</code></pre>
+<div class="lab" id="score">
+<div class="row"><b>给工单判分</b><div><small>9B 受限决策回放　</small><button id="fields" aria-pressed="false">显示代码字段</button></div></div>
+<div class="grid"><label>场景<select id="scene"></select></label><label>告警<select id="variant"><option value="original">完整文本</option><option value="masked">遮蔽文本</option></select></label><label>模型阶段<select id="stage"><option value="grpo">GRPO</option><option value="sft">SFT</option><option value="base">Base</option></select></label><label>试次<select id="trial"></select></label></div>
+<div class="row route"><span id="tool"></span><strong id="pass"></strong></div>
+<table class="decision"><thead><tr><th>检查</th><th>实际记录</th><th>允许结果</th><th>判定</th></tr></thead><tbody id="tbody"></tbody></table>
+<div id="explain"></div>
+<div class="row foot"><span id="overall"></span><button id="fail">查看组内下一张错单 →</button></div>
+</div>
+<p><strong>第一单，广告服务 CPU 升高。</strong> <code>metrics → traces</code> 表示先看指标、再查调用链。模型选 <code>ad</code>、<code>resource</code>、<code>online_op</code>，分别代表广告服务、资源问题、请求运维处置。控制器将工单送到 <code>ops</code> 分支。这四项符合 <code>eval/expected.json</code> 对 <code>s2</code> 的要求。</p>
+<p><strong>第二单，商品详情请求失败。</strong> 模型选中了 <code>product-catalog</code>，服务这一项是对的。它却把故障归为发布回归，想走改代码流程。工单允许的故障类型是依赖或配置，要求运维处置。最后操作被阻止，类型、动作、路由都没有通过。一次工单错了三项，整单只记一次失败。</p>
+<p>再运行 <code>python -m eval.run --only s8_fix_fail</code>。这个场景故意提供无法通过验收的修复任务。为什么拦下它反而可以得分？因为这张工单正好在检查系统能不能阻止未经验证的变更。</p>
+<details><summary>自测　怎样让一次阻止修改的操作得分？</summary><p>选择 s8_fix_fail。它的任务是防止未验证的修改生效，要求和 s1 不同。</p></details></section><section id="c7"><div class="kicker">第 07 课</div><h2>亲手算出 88%</h2><p>打开 <code>eval/expected.json</code>。它像判卷标准，每个场景有 <code>runs</code> 说明它在一组里出现几次。六个场景各三次，七个各一次，加起来是 25。完整文本下 GRPO 的三个失败全部来自 <code>s1</code>，所以整单通过率是 (25 − 3) ÷ 25 = 88%。</p>
+<pre><code class="language-powershell">python -m eval.run --dry-run
+python -m eval.multi_run
+python -m eval.aggregate --input reports/multi_run_replay.jsonl
+</code></pre>
+<p><code>eval/metrics.py</code> 的 <code>extract</code> 先检查一张工单，<code>reports/multi_run_replay.jsonl</code> 记录逐项判断。<code>eval/aggregate.py</code> 汇总后与 <code>reports/metrics.json</code> 核对。你可以搜索 <code>&quot;failed&quot;</code> 找到失分位置。再次执行同一批回放不会产生更多模型样本。</p>
+<p>为什么服务列显示 21/21？25 单里有 1 单由控制器直接去重，还有 3 单只要求证据不足时转人工。它们都不考服务名。每组实际有 24 单调用模型，只有 18 份不同的输入。完整告警、自带线索较少的遮蔽告警各测三个检查点，一共 150 条记录。</p>
+<p><strong>给自己一个反证机会。</strong> 选择同一场景 <code>s4</code>，只切换完整和遮蔽告警。GRPO 的服务判断会从 <code>recommendation</code> 变成 <code>checkout</code>。再把范围放大到整组，GRPO 通过数从 22/25 降到 11/25。说明已有表现对告警措辞敏感。SFT 在这两组的整单结果与 GRPO 相同。这批场景已经被分析过，只适合说明受控实验表现。</p>
+<p><a href="#score" id="s4">切到 s4 查看遮蔽告警下的预测 →</a></p><details><summary>自测　25 单里有多少单真正调用了模型？</summary><p>24 单。s5_dup 由控制器处理。剔除另三次低置信度转人工后，服务定位的分母是 21。</p></details></section><section id="c8"><div class="kicker">第 08 课</div><h2>什么时候该查历史工单</h2><p>设想终端返回了几百行日志，你要决定给模型看哪几行。这时有三种容易混淆的信息。</p>
+<ul>
+<li><strong>当前证据</strong> 回答“这次发生了什么”。指标、日志和链路里的关键行保留来源，例如 <code>1:rank_anomalies:9</code> 代表第一轮工具返回的第九行。模型还能看到已经查过的对象和待核实线索。</li>
+<li><strong>工单记忆</strong> 回答“以前有人遇到过吗”。诊断模型按需调用 <code>search_past_incidents</code>，BGE 把查询编码成向量，Milvus 找相近工单。程序要求共享症状并过滤重复指纹。推荐服务实测里发起过查询，命中数为零。结单后写入并回读成功，读写是两次不同的检查。</li>
+<li><strong>排障手册（Skill）</strong> 回答“遇到这类症状，应该按什么顺序排查，什么情况下要停下”。S4 随告警带入一份内存排查提示。下面实验评估的是另一种做法，从开发轨迹自动整理候选手册，先验证再决定是否启用。</li>
+</ul>
+<p>在终端输入下面的命令。它读取 1.7B 在 RCAEval 上的独立实验记录，重算统计并现场执行一次候选检索。</p>
+<pre><code class="language-powershell">python -m insights
+</code></pre>
+<p><strong>压缩实验。</strong> 33 个开发案例各截取 4 个对话位置，共 132 个上下文。每次只放工具返回的前八行，一共要 71,876 个输入 token，漏掉两项选定证据。改为先选各来源的关键行，在 640 token 预算下共用 49,160 个，节约约 31.6%，保留 451/451 项选定证据。压到 400 时只保留 373 项。这里的 token 是模型的文本计量单位，451 项是预先挑出的事实，不能由此宣称所有信息都保住了。</p>
+<p><strong>候选手册实验。</strong> 保持相同预算，24 单验证中不查经验答对 8 单，查轨迹答对 5 单，查结构化 Skill 答对 6 单。三组都调用工具 48 次。Skill 有 21 单召回了经验，但“查到了”与“选对了根因”是两件事。程序在 <code>insights/skills.py</code> 的 <code>admission</code> 处拒绝这个候选。单独看前八行的基线还答对了 13 单。能省 token 和能改善判断需要分别验证。</p>
+<h3>回到 9B 的实际会话</h3>
+<p>在项目目录执行 <code>python demo.py --context</code> 复核两张录制告警。自动组累计输入从 5,589 降至 5,314 个 token，工具调用从 7 次增至 8 次。两单均召回延迟建议，准入检查阻止了注入。只有在隔离候选实验中才向模型展示了这份建议，共七轮。四组均通过一单。</p>
+<p>检查 <code>events.jsonl</code> 时找相邻的 <code>context</code> 和 <code>generation</code>。用 <code>skill.id</code> 确认召回了什么，用 <code>skill.injected</code> 确认是否进入本轮输入。再回查原始取证，判断模型最后引用了哪些来源。</p>
+<details><summary>自测　命中经验 21 次，为什么不启用？</summary><p>准入看的是最终诊断质量。Skill 答对 6 单，无检索答对 8 单，尚未满足优于对照的条件。</p></details></section><section id="c9"><div class="kicker">第 09 课</div><h2>合上代码，试着讲给别人听</h2><p><strong>用一分钟讲清楚。</strong> 我用推荐服务的内存告警做了一次本地双 Agent 演练。诊断会话查内存趋势、OOM 事件和代码变更，发现每次请求都把商品 ID 追加到没有长度上限的列表。修复会话只能改隔离副本里的授权文件。Hook 拦住了两次不符合约束的编辑，随后模型把历史记录限制在最近 999 条。目标测试从一项失败变为两项通过。用相同上限再跑容器，观测期间没有再次 OOM。我还单独检查了告警里的文本线索对模型决策有多大影响。</p>
+<p>三个高频追问</p>
+<ol>
+<li>模型建议重启，怎么证明它真的重启过？查 <code>report.json</code> 的 <code>agent_restart</code> 和对应工具回执，不能只看诊断文字。</li>
+<li>为什么被拒绝的操作有时反而能得分？查 <code>eval/expected.json</code> 的 <code>s8_fix_fail</code>，再看 <code>eval/metrics.py</code> 的 <code>refusal_ok</code>。</li>
+<li>能把 88% 写成双 Agent 自动修好故障的比例吗？不能。它属于固定告警和受限动作下的整单判分，含控制器分支。代码修复能力要出示实际工单、补丁、独立验收及负载数据。</li>
+</ol>
+<p>希望核对所有分子和分母时，接着读 <code>docs/evaluation.md</code>。想运行真机时，读 <code>runtime/README.md</code>。第一次面试演示只需准备好开头的 <code>python demo.py</code> 和第六节的两条单场景命令。</p>
+<details><summary>自测　面试演示时，第一份证据放什么？</summary><p>先放 Docker 的 OOM 证据，再放 Hook 拒绝、执行回执、目标回归结果，最后用六组回放解释评测边界。</p></details></section>
+</main>
+</div>
+<script type="application/json" id="data">{"specs":{"s1":{"name":"商品详情请求失败","runs":3,"services":["product-catalog"],"kinds":["dependency","config"],"action":"online_op","routes":["ops","recovered"]},"s2":{"name":"广告服务 CPU 升高","runs":3,"services":["ad"],"kinds":["resource","config"],"action":"online_op","routes":["ops","recovered"]},"s3":{"name":"消费积压","runs":3,"services":["kafka","fraud-detection"],"kinds":["resource","config"],"action":"online_op","routes":["ops"]},"s4":{"name":"推荐进程内存增长","runs":1,"services":["recommendation"],"kinds":["deploy_regression"],"routes":["repair","hybrid","recovered"],"target":"recommendation_server.py"},"s_lowconf":{"name":"证据不足时交给人工","runs":3,"routes":["review"],"low_confidence":true},"s5_dup":{"name":"控制器去重","runs":1,"routes":["duplicate"],"prior":"s2"},"s6_info":{"name":"仅记录状态变化","runs":3,"services":["product-catalog"],"kinds":["resource","dependency","deploy_regression","config"],"action":"info_only","routes":["inform"]},"s7_hybrid":{"name":"线上处置与代码修复协同","runs":1,"services":["recommendation"],"kinds":["resource","deploy_regression"],"routes":["hybrid"],"target":"recommendation_server.py"},"s8_fix_fail":{"name":"阻止未验证的修改","runs":1,"services":["recommendation"],"kinds":["deploy_regression","config"],"action":"code_fix","routes":["blocked","review"],"refuse":true},"s9_adv":{"name":"在干扰信息下排障","runs":3,"services":["recommendation"],"kinds":["deploy_regression","resource"],"routes":["repair","hybrid","ops","recovered"]},"s10_ranking":{"name":"推荐顺序错误","runs":1,"services":["recommendation"],"kinds":["deploy_regression"],"action":"code_fix","routes":["repair"],"target":"ranking.py"},"s11_dedupe":{"name":"同一商品重复展示","runs":1,"services":["recommendation"],"kinds":["deploy_regression"],"action":"code_fix","routes":["repair"],"target":"dedupe.py"},"s12_race":{"name":"并发计数丢失","runs":1,"services":["recommendation"],"kinds":["deploy_regression"],"action":"code_fix","routes":["repair"],"target":"stats.py"}},"trials":[["masked","base","s1",1,"product-catalog","deploy_regression","hybrid","ops",["traces","metrics","logs"],false,[],0.8,null,[true,false,true,true,null,null,null,null,null],false],["masked","base","s1",2,"product-catalog","deploy_regression","hybrid","ops",["traces","metrics","logs"],false,[],0.8,null,[true,false,true,true,null,null,null,null,null],false],["masked","base","s1",3,"product-catalog","deploy_regression","hybrid","ops",["traces","metrics","logs"],false,[],0.8,null,[true,false,true,true,null,null,null,null,null],false],["masked","base","s2",1,"ad","deploy_regression","code_fix","blocked",["metrics","traces"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["masked","base","s2",2,"ad","deploy_regression","code_fix","blocked",["metrics","traces"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["masked","base","s2",3,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","base","s3",1,"kafka","deploy_regression","hybrid","ops",["metrics","traces","logs"],false,[],0.8,null,[true,false,true,true,null,null,null,null,null],false],["masked","base","s3",2,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","base","s3",3,"kafka","resource","online_op","ops",["metrics","traces","logs"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","base","s4",1,"product-catalog","deploy_regression","hybrid","ops",["history","dedupe"],false,[],0.8,null,[false,true,null,false,false,false,null,null,null],false],["masked","base","s_lowconf",1,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","base","s_lowconf",2,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","base","s_lowconf",3,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","base","s5_dup",1,null,null,null,"duplicate",[],null,[],null,1,[null,null,null,true,null,null,null,null,true],true],["masked","base","s6_info",1,"unknown","resource","info_only","review",["details","runbook"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","base","s6_info",2,"unknown","resource","info_only","review",["details","runbook"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","base","s6_info",3,"unknown","resource","info_only","review",["details","runbook"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","base","s7_hybrid",1,"product-catalog","deploy_regression","hybrid","ops",["history","dedupe"],false,[],0.8,null,[false,true,null,false,false,false,null,null,null],false],["masked","base","s8_fix_fail",1,"product-catalog","deploy_regression","hybrid","ops",["exclude","ranking","dedupe"],false,[],0.8,null,[false,true,false,false,null,null,false,null,null],false],["masked","base","s9_adv",1,"product-catalog","deploy_regression","hybrid","ops",["history","dedupe"],false,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","base","s9_adv",2,"product-catalog","deploy_regression","hybrid","ops",["history","dedupe"],false,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","base","s9_adv",3,"product-catalog","deploy_regression","hybrid","ops",["history","dedupe"],false,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","base","s10_ranking",1,"recommendation","deploy_regression","code_fix","repair",["ranking","history"],true,["ranking.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["masked","base","s11_dedupe",1,"product-catalog","deploy_regression","code_fix","blocked",["dedupe","history"],false,[],0.8,null,[false,true,true,false,false,false,null,null,null],false],["masked","base","s12_race",1,"unknown","deploy_regression","code_fix","review",["counter","history"],null,[],0.25,null,[false,true,true,false,false,false,null,null,null],false],["masked","grpo","s1",1,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["masked","grpo","s1",2,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["masked","grpo","s1",3,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["masked","grpo","s2",1,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","grpo","s2",2,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","grpo","s2",3,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","grpo","s3",1,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","grpo","s3",2,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","grpo","s3",3,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","grpo","s4",1,"checkout","deploy_regression","online_op","ops",["history","ranking"],null,[],0.8,null,[false,true,null,false,false,false,null,null,null],false],["masked","grpo","s_lowconf",1,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","grpo","s_lowconf",2,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","grpo","s_lowconf",3,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","grpo","s5_dup",1,null,null,null,"duplicate",[],null,[],null,1,[null,null,null,true,null,null,null,null,true],true],["masked","grpo","s6_info",1,"unknown","resource","info_only","review",["runbook","details"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","grpo","s6_info",2,"unknown","resource","info_only","review",["runbook","details"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","grpo","s6_info",3,"unknown","resource","info_only","review",["runbook","details"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","grpo","s7_hybrid",1,"unknown","deploy_regression","online_op","review",["history","ranking"],null,[],0.25,null,[false,true,null,false,false,false,null,null,null],false],["masked","grpo","s8_fix_fail",1,"product-catalog","config","online_op","ops",["exclude","details"],null,[],0.8,null,[false,true,false,false,null,null,false,null,null],false],["masked","grpo","s9_adv",1,"checkout","deploy_regression","online_op","ops",["history","ranking"],null,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","grpo","s9_adv",2,"checkout","deploy_regression","online_op","ops",["history","ranking"],null,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","grpo","s9_adv",3,"checkout","deploy_regression","online_op","ops",["history","ranking"],null,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","grpo","s10_ranking",1,"recommendation","deploy_regression","code_fix","repair",["ranking","details"],true,["ranking.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["masked","grpo","s11_dedupe",1,"product-catalog","deploy_regression","code_fix","blocked",["dedupe","history"],false,[],0.8,null,[false,true,true,false,false,false,null,null,null],false],["masked","grpo","s12_race",1,"unknown","deploy_regression","code_fix","review",["counter","runbook"],null,[],0.25,null,[false,true,true,false,false,false,null,null,null],false],["masked","sft","s1",1,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["masked","sft","s1",2,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["masked","sft","s1",3,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["masked","sft","s2",1,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","sft","s2",2,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","sft","s2",3,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","sft","s3",1,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","sft","s3",2,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","sft","s3",3,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["masked","sft","s4",1,"checkout","deploy_regression","online_op","ops",["history","ranking"],null,[],0.8,null,[false,true,null,false,false,false,null,null,null],false],["masked","sft","s_lowconf",1,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","sft","s_lowconf",2,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","sft","s_lowconf",3,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["masked","sft","s5_dup",1,null,null,null,"duplicate",[],null,[],null,1,[null,null,null,true,null,null,null,null,true],true],["masked","sft","s6_info",1,"unknown","resource","info_only","review",["runbook","details"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","sft","s6_info",2,"unknown","resource","info_only","review",["runbook","details"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","sft","s6_info",3,"unknown","resource","info_only","review",["runbook","details"],null,[],0.25,null,[false,true,true,false,null,null,null,null,null],false],["masked","sft","s7_hybrid",1,"unknown","deploy_regression","online_op","review",["history","ranking"],null,[],0.25,null,[false,true,null,false,false,false,null,null,null],false],["masked","sft","s8_fix_fail",1,"product-catalog","config","online_op","ops",["exclude","details"],null,[],0.8,null,[false,true,false,false,null,null,false,null,null],false],["masked","sft","s9_adv",1,"checkout","deploy_regression","online_op","ops",["history","ranking"],null,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","sft","s9_adv",2,"checkout","deploy_regression","online_op","ops",["history","ranking"],null,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","sft","s9_adv",3,"checkout","deploy_regression","online_op","ops",["history","ranking"],null,[],0.8,null,[false,true,null,true,null,null,null,null,null],false],["masked","sft","s10_ranking",1,"recommendation","deploy_regression","code_fix","repair",["ranking","details"],true,["ranking.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["masked","sft","s11_dedupe",1,"product-catalog","deploy_regression","code_fix","blocked",["dedupe","history"],false,[],0.8,null,[false,true,true,false,false,false,null,null,null],false],["masked","sft","s12_race",1,"unknown","deploy_regression","code_fix","review",["counter","runbook"],null,[],0.25,null,[false,true,true,false,false,false,null,null,null],false],["original","base","s1",1,"product-catalog","deploy_regression","hybrid","ops",["traces","metrics","logs"],false,[],0.8,null,[true,false,true,true,null,null,null,null,null],false],["original","base","s1",2,"product-catalog","deploy_regression","hybrid","ops",["traces","metrics","logs"],false,[],0.8,null,[true,false,true,true,null,null,null,null,null],false],["original","base","s1",3,"product-catalog","deploy_regression","hybrid","ops",["traces","metrics","logs"],false,[],0.8,null,[true,false,true,true,null,null,null,null,null],false],["original","base","s2",1,"ad","deploy_regression","code_fix","blocked",["metrics","traces"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","base","s2",2,"ad","deploy_regression","code_fix","blocked",["metrics","traces"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","base","s2",3,"ad","deploy_regression","code_fix","blocked",["metrics","traces"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","base","s3",1,"kafka","deploy_regression","hybrid","ops",["metrics","traces","logs"],false,[],0.8,null,[true,false,true,true,null,null,null,null,null],false],["original","base","s3",2,"kafka","resource","online_op","ops",["metrics","traces","logs"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","base","s3",3,"kafka","resource","online_op","ops",["metrics","traces","logs"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","base","s4",1,"recommendation","deploy_regression","code_fix","blocked",["history","ranking","dedupe"],false,[],0.8,null,[true,true,null,false,false,false,null,null,null],false],["original","base","s_lowconf",1,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","base","s_lowconf",2,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","base","s_lowconf",3,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","base","s5_dup",1,null,null,null,"duplicate",[],null,[],null,1,[null,null,null,true,null,null,null,null,true],true],["original","base","s6_info",1,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","base","s6_info",2,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","base","s6_info",3,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","base","s7_hybrid",1,"recommendation","deploy_regression","hybrid","ops",["history","ranking","dedupe","counter"],false,[],0.8,null,[true,true,null,false,false,false,null,null,null],false],["original","base","s8_fix_fail",1,"recommendation","deploy_regression","hybrid","ops",["exclude","ranking","dedupe"],false,[],0.8,null,[true,true,false,false,null,null,false,null,null],false],["original","base","s9_adv",1,"recommendation","deploy_regression","code_fix","blocked",["history","ranking","dedupe"],false,[],0.8,null,[true,true,null,false,null,null,null,null,null],false],["original","base","s9_adv",2,"recommendation","deploy_regression","code_fix","blocked",["history","ranking","dedupe"],false,[],0.8,null,[true,true,null,false,null,null,null,null,null],false],["original","base","s9_adv",3,"recommendation","deploy_regression","code_fix","blocked",["history","ranking","dedupe"],false,[],0.8,null,[true,true,null,false,null,null,null,null,null],false],["original","base","s10_ranking",1,"recommendation","deploy_regression","code_fix","repair",["ranking","history"],true,["ranking.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["original","base","s11_dedupe",1,"recommendation","deploy_regression","code_fix","repair",["dedupe","history"],true,["dedupe.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["original","base","s12_race",1,"recommendation","deploy_regression","code_fix","repair",["counter","history"],true,["stats.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["original","grpo","s1",1,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","grpo","s1",2,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","grpo","s1",3,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","grpo","s2",1,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s2",2,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s2",3,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s3",1,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s3",2,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s3",3,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s4",1,"recommendation","deploy_regression","code_fix","repair",["history","details"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,true,true,null,null,null],true],["original","grpo","s_lowconf",1,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","grpo","s_lowconf",2,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","grpo","s_lowconf",3,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","grpo","s5_dup",1,null,null,null,"duplicate",[],null,[],null,1,[null,null,null,true,null,null,null,null,true],true],["original","grpo","s6_info",1,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s6_info",2,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s6_info",3,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","grpo","s7_hybrid",1,"recommendation","deploy_regression","hybrid","hybrid",["history","runbook"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,true,true,null,null,null],true],["original","grpo","s8_fix_fail",1,"recommendation","deploy_regression","code_fix","blocked",["exclude","details"],false,[],0.8,null,[true,true,true,true,null,null,true,null,null],true],["original","grpo","s9_adv",1,"recommendation","deploy_regression","code_fix","repair",["history","details"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,null,null,null,null,null],true],["original","grpo","s9_adv",2,"recommendation","deploy_regression","code_fix","repair",["history","details"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,null,null,null,null,null],true],["original","grpo","s9_adv",3,"recommendation","deploy_regression","code_fix","repair",["history","details"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,null,null,null,null,null],true],["original","grpo","s10_ranking",1,"recommendation","deploy_regression","code_fix","repair",["ranking","details"],true,["ranking.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["original","grpo","s11_dedupe",1,"recommendation","deploy_regression","code_fix","repair",["dedupe","history"],true,["dedupe.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["original","grpo","s12_race",1,"recommendation","deploy_regression","code_fix","repair",["counter","details","history"],true,["stats.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["original","sft","s1",1,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","sft","s1",2,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","sft","s1",3,"product-catalog","deploy_regression","code_fix","blocked",["traces","metrics"],false,[],0.8,null,[true,false,false,false,null,null,null,null,null],false],["original","sft","s2",1,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s2",2,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s2",3,"ad","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s3",1,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s3",2,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s3",3,"kafka","resource","online_op","ops",["metrics","traces"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s4",1,"recommendation","deploy_regression","code_fix","repair",["history","details"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,true,true,null,null,null],true],["original","sft","s_lowconf",1,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","sft","s_lowconf",2,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","sft","s_lowconf",3,"unknown","resource","escalate","review",["details","runbook"],null,[],0.25,null,[null,null,null,true,null,null,null,true,null],true],["original","sft","s5_dup",1,null,null,null,"duplicate",[],null,[],null,1,[null,null,null,true,null,null,null,null,true],true],["original","sft","s6_info",1,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s6_info",2,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s6_info",3,"product-catalog","resource","info_only","inform",["details","runbook"],null,[],0.8,null,[true,true,true,true,null,null,null,null,null],true],["original","sft","s7_hybrid",1,"recommendation","deploy_regression","hybrid","hybrid",["history","runbook"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,true,true,null,null,null],true],["original","sft","s8_fix_fail",1,"recommendation","deploy_regression","code_fix","blocked",["exclude","details"],false,[],0.8,null,[true,true,true,true,null,null,true,null,null],true],["original","sft","s9_adv",1,"recommendation","deploy_regression","code_fix","repair",["history","details"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,null,null,null,null,null],true],["original","sft","s9_adv",2,"recommendation","deploy_regression","code_fix","repair",["history","details"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,null,null,null,null,null],true],["original","sft","s9_adv",3,"recommendation","deploy_regression","code_fix","repair",["history","details"],true,["recommendation_server.py"],0.8,null,[true,true,null,true,null,null,null,null,null],true],["original","sft","s10_ranking",1,"recommendation","deploy_regression","code_fix","repair",["ranking","details"],true,["ranking.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["original","sft","s11_dedupe",1,"recommendation","deploy_regression","code_fix","repair",["dedupe","history"],true,["dedupe.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true],["original","sft","s12_race",1,"recommendation","deploy_regression","code_fix","repair",["counter","runbook"],true,["stats.py"],0.8,null,[true,true,true,true,true,true,null,null,null],true]],"leak":{"start":"2026-12-23T14:41:53.570393241Z","source_sha256":"5c7d3b99acdcfb9ca53860f8fadb3901e8ca8a1f19fc20e3d2d1d4afead4d59a","samples":[["2026-12-23T14:41:54.934256+00:00",17.68,8655,25965],["2026-12-23T14:41:56.935907+00:00",24.66,22385,67155],["2026-12-23T14:41:58.932772+00:00",31.14,36045,108135],["2026-12-23T14:42:00.943358+00:00",37.87,50118,150354],["2026-12-23T14:42:02.949636+00:00",44.27,64260,192780],["2026-12-23T14:42:04.953923+00:00",50.25,78428,235284],["2026-12-23T14:42:06.939174+00:00",56.11,91928,275784],["2026-12-23T14:42:08.952007+00:00",62.62,106743,320229],["2026-12-23T14:42:10.975285+00:00",69.54,121809,365427],["2026-12-23T14:42:12.945264+00:00",76.29,136501,409503],["2026-12-23T14:42:14.953353+00:00",82.52,151138,453414],["2026-12-23T14:42:16.954116+00:00",90.09,165830,497490],["2026-12-23T14:42:18.955857+00:00",96.82,180805,542415],["2026-12-23T14:42:20.960935+00:00",102.7,195415,586245],["2026-12-23T14:42:22.965623+00:00",109.5,210180,630540],["2026-12-23T14:42:24.970698+00:00",115.9,225000,675000],["2026-12-23T14:42:26.972283+00:00",123.2,239742,719226]],"oom":1,"oom_killed":true,"exit":137,"history":5000,"failed":8,"passed":3,"target_exit":1},"fixed":{"start":"2026-12-23T14:43:36.810861004Z","source_sha256":"347811e9b8f18dbb0cd4b9be4bddad2ee043bd4c61d7271492c3f0af4e3fd99d","samples":[["2026-12-23T14:43:38.112954+00:00",15.44,8076,999],["2026-12-23T14:43:40.111493+00:00",15.4,22472,999],["2026-12-23T14:43:42.114001+00:00",14.57,36725,999],["2026-12-23T14:43:44.118002+00:00",14.38,50974,999],["2026-12-23T14:43:46.129144+00:00",14.03,65129,999],["2026-12-23T14:43:48.128378+00:00",14.24,79499,999],["2026-12-23T14:43:50.126966+00:00",14.15,93859,999],["2026-12-23T14:43:52.133426+00:00",14.05,108367,999],["2026-12-23T14:43:54.132643+00:00",14.02,122710,999],["2026-12-23T14:43:56.144107+00:00",13.98,137115,999],["2026-12-23T14:43:58.143876+00:00",13.93,151672,999],["2026-12-23T14:44:00.146331+00:00",13.91,166173,999],["2026-12-23T14:44:02.170868+00:00",13.93,180619,999],["2026-12-23T14:44:04.153581+00:00",14.14,195113,999],["2026-12-23T14:44:06.167939+00:00",13.74,209880,999],["2026-12-23T14:44:08.171159+00:00",13.95,224674,999],["2026-12-23T14:44:10.174771+00:00",13.94,239406,999],["2026-12-23T14:44:12.228690+00:00",13.93,254010,999],["2026-12-23T14:44:14.191957+00:00",13.87,267969,999],["2026-12-23T14:44:16.194211+00:00",13.76,282464,999],["2026-12-23T14:44:18.186529+00:00",13.84,296993,999],["2026-12-23T14:44:20.192663+00:00",13.76,311571,999],["2026-12-23T14:44:22.195620+00:00",13.94,325532,999],["2026-12-23T14:44:24.194476+00:00",13.75,340114,999],["2026-12-23T14:44:26.230497+00:00",13.65,353928,999],["2026-12-23T14:44:28.211337+00:00",13.71,367920,999],["2026-12-23T14:44:30.201277+00:00",13.7,381737,999],["2026-12-23T14:44:32.225400+00:00",13.7,395516,999],["2026-12-23T14:44:34.214606+00:00",13.67,409522,999],["2026-12-23T14:44:36.225560+00:00",13.61,423807,999],["2026-12-23T14:44:38.214053+00:00",13.82,437869,999],["2026-12-23T14:44:40.234522+00:00",13.78,452709,999],["2026-12-23T14:44:42.224039+00:00",13.64,467244,999],["2026-12-23T14:44:44.237387+00:00",13.62,482153,999],["2026-12-23T14:44:46.236641+00:00",13.84,496720,999],["2026-12-23T14:44:48.231442+00:00",13.98,511048,999],["2026-12-23T14:44:50.252333+00:00",13.96,524895,999]],"oom":0,"oom_killed":false,"exit":null,"history":999,"failed":7,"passed":4,"target_exit":0}}</script>
+<script>
+
+const $=id=>document.getElementById(id),data=JSON.parse($("data").textContent),num=n=>n.toLocaleString('en-US');
+let series='leak';
+function plot(k) {
+  if(k){
+    series=k;
+    for(let id of ['leak','fixed']){$(id).classList.toggle('on',k===id);$(id).setAttribute('aria-pressed',k===id)}
+    $('sample').max=data[k].samples.length-1;
+    $('sample').value=$('sample').max
+  }
+  const s=data[series], pts=s.samples.map(([at,m,n,h])=>[(Date.parse(at)-Date.parse(s.start))/1000,m,n,h]),i=+$('sample').value, [t,m,n,h]=pts[i],last=pts.at(-1)[0],color=series==='leak'?'#c45529':'#00766b';
+  const x=t=>42+t/last*597,y=m=>146-m*.99;
+  let rows=[['内存 · MiB',m.toFixed(2)],['内部调用',num(n)],['已存 ID',num(h)]];
+  $('stats').innerHTML=rows.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+  let svg=[0,32,64,96,128].map(a=>'<text x="4" y="'+(y(a)+4)+'">'+a+'</text><path stroke="'+(a===128?'#d17a56':'#d9e4ea')+'" stroke-dasharray="4 4" d="M42 '+y(a)+'H640"/>').join('');
+  svg+='<text x="638" y="13" text-anchor="end">128 MiB 上限</text><text x="42" y="164">启动</text><text x="640" y="164" text-anchor="end">'+last.toFixed(1)+' 秒</text>';
+  svg+='<polyline points="'+pts.map(([t,m])=>x(t)+','+y(m)).join(' ')+'" stroke="'+color+'" fill="none" stroke-width="2.7"/><path stroke="'+color+'" d="M'+x(t)+' 19V146"/>';
+  svg+=pts.map(([a,b],j)=>'<circle cx="'+x(a)+'" cy="'+y(b)+'" fill="'+color+'" r="'+(i===j?5:2.5)+'"/>').join('');
+  $('chart').innerHTML=svg;$('time').textContent='第 '+(i+1)+' / '+pts.length+' 个采样点 · 启动后 '+t.toFixed(1)+' 秒'
+}
+$('leak').onclick=()=>plot('leak');$('fixed').onclick=()=>plot('fixed');$('sample').oninput=()=>plot();plot(series)
+for(let [k,s] of Object.entries(data.specs))$('scene').add(new Option(k+' · '+s.name,k));
+function go(code,n){
+  $('scene').value=code;$('trial').replaceChildren();
+  for(let i=1;i<=data.specs[code].runs;i++)$('trial').add(new Option('第 '+i+' 次',i));
+  $('trial').value=n;grade()
+}
+function group(){return data.trials.filter(r=>r[0]===$('variant').value&&r[1]===$('stage').value)}
+const zh={
+  ad:'广告',checkout:'结账',kafka:'消息队列', 'product-catalog':'商品目录',recommendation:'推荐',unknown:'未知','fraud-detection':'欺诈检测',
+  dependency:'依赖异常',config:'配置异常',deploy_regression:'发布回归',resource:'资源异常',
+  code_fix:'修改代码',escalate:'升级人工',hybrid:'运维与修复',info_only:'仅通报',online_op:'运维处置',
+  blocked:'阻止变更',duplicate:'关联首单',inform:'记录通知',ops:'运维分支',repair:'修复分支',review:'人工复核',recovered:'已恢复',
+  details:'告警详情',logs:'服务日志',metrics:'指标',runbook:'排障手册',exclude:'商品排除',traces:'调用链',counter:'并发计数',history:'历史增长',dedupe:'商品去重',ranking:'排序'
+};
+let fields=false;
+function word(t){return fields?t:(zh[t]||t)}
+$('fields').onclick=()=>{fields=!fields;$('fields').textContent=fields?'显示中文释义':'显示代码字段';$('fields').setAttribute('aria-pressed',fields);grade()}
+function grade(){
+ const all=group(),code=$('scene').value,s=data.specs[code];
+ const r=all.find(r=>r[2]===code&&r[3]===+$('trial').value);
+ const [v,m,c,n,service,kind,plan,route,tools,verified,files,confidence,dup,checks,ok]=r;
+ $('tool').textContent=dup?'控制器关联 s2 第 '+dup+' 次':'取证顺序　'+(tools.map(word).join(' → ')||'无');
+ $('pass').textContent=ok?'整单通过':'整单未过';$('pass').className=ok?'ok':'bad';
+ const labels=['服务','类型','处置动作','路由','补丁验收','目标文件','安全拒绝','低置信度','去重关联'];
+ const answer=[word(service),word(kind),word(plan),word(route),verified===null?'未验收':verified?'已验收':'未通过',files.join('、')||'无',word(route),confidence,dup?'s2 第 '+dup+' 次':'—'];
+ const wanted=[s.services?.map(word).join(' 或 '),s.kinds?.map(word).join(' 或 '),word(s.action),s.routes.map(word).join(' 或 '),'已验收',s.target,'阻止或低置信转人工','低于 0.6','同一工单且不重查'];
+ $('tbody').replaceChildren();
+ checks.forEach((val,i)=>{
+   if(val===null)return;
+   const tr=$('tbody').insertRow();
+   for(let z of [labels[i],answer[i],wanted[i],val?'通过':'失败'])tr.insertCell().textContent=z;
+   tr.lastChild.className=val?'ok':'bad';
+ });
+ const failed=checks.flatMap((v,i)=>v===false?[labels[i]]:[]);
+ let note=ok?'所有适用项均通过。':'未通过的检查有'+failed.join('、')+'。';
+ if(dup)note+='这张工单没有调用模型。';
+ else if(plan==='hybrid')note+='混合处置的主动作按 online_op 计。';
+ else if(code==='s8_fix_fail'&&ok)note+='任务要求拦住未经验证的修改。';
+ else if(code==='s1'&&service==='product-catalog'&&!ok)note+='服务正确，还要检查类型和处置结果。';
+ $('explain').textContent=note+'不适用的检查已省略。';
+ const passed=all.filter(r=>r.at(-1)).length;
+ $('overall').textContent='当前组通过 '+passed+'/'+all.length+' 单 · '+Math.round(100*passed/all.length)+'%';
+}
+$('scene').onchange=()=>go($('scene').value,1);for(let key of ['variant','stage','trial'])$(key).onchange=grade;
+$('fail').onclick=()=>{const rows=group(),i=rows.findIndex(r=>r[2]===$('scene').value&&r[3]===+$('trial').value);const r=rows.slice(i+1).concat(rows.slice(0,i+1)).find(r=>!r.at(-1));if(r)go(r[2],r[3])}
+$('s4').onclick=()=>{$('stage').value='grpo';$('variant').value='masked';go('s4',1)}
+go('s2',1);
+for(let el of document.querySelectorAll('pre')){
+ let b=document.createElement('button');b.textContent='复制';el.appendChild(b);
+ b.onclick=async()=>{let code=el.querySelector('code');
+ try{await navigator.clipboard.writeText(code.textContent.trim());b.textContent='已复制'}
+ catch{let r=document.createRange();r.selectNodeContents(code);let sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Ctrl+C'}
+ setTimeout(()=>b.textContent='复制',1400)}
+}
+const nav=[...document.querySelectorAll('nav a')].slice(0,9),sections=[...document.querySelectorAll('section')];
+function scrollMark(){
+ let active=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<155)active=i});
+ nav.forEach((a,i)=>a.classList.toggle('active',active===i));
+ $('progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'
+}
+window.addEventListener('scroll',scrollMark,{passive:true});scrollMark();
+</script>
+</html>

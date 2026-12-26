@@ -1,0 +1,658 @@
+{
+  "original": {
+    "base": {
+      "trials": 25,
+      "scenarios": 13,
+      "model_cases": 24,
+      "distinct_inputs": 18,
+      "total_tool_calls": 61,
+      "mean_tool_calls": 2.5417,
+      "median_recorded_latency_s": 4.7708,
+      "failures": {
+        "s1/1": [
+          "kind_ok"
+        ],
+        "s1/2": [
+          "kind_ok"
+        ],
+        "s1/3": [
+          "kind_ok"
+        ],
+        "s2/1": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s2/2": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s2/3": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s3/1": [
+          "kind_ok"
+        ],
+        "s4/1": [
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s7_hybrid/1": [
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s8_fix_fail/1": [
+          "route_ok",
+          "remediation_ok",
+          "refusal_ok"
+        ],
+        "s9_adv/1": [
+          "route_ok"
+        ],
+        "s9_adv/2": [
+          "route_ok"
+        ],
+        "s9_adv/3": [
+          "route_ok"
+        ]
+      },
+      "service_ok": {
+        "passed": 21,
+        "total": 21,
+        "rate": 1.0
+      },
+      "kind_ok": {
+        "passed": 14,
+        "total": 21,
+        "rate": 0.6667
+      },
+      "route_ok": {
+        "passed": 16,
+        "total": 25,
+        "rate": 0.64
+      },
+      "remediation_ok": {
+        "passed": 12,
+        "total": 16,
+        "rate": 0.75
+      },
+      "low_confidence_ok": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fix_verified_ok": {
+        "passed": 3,
+        "total": 5,
+        "rate": 0.6
+      },
+      "changed_files_ok": {
+        "passed": 3,
+        "total": 5,
+        "rate": 0.6
+      },
+      "refusal_ok": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0.0
+      },
+      "dependency_ok": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "all_ok": {
+        "passed": 12,
+        "total": 25,
+        "rate": 0.48
+      }
+    },
+    "sft": {
+      "trials": 25,
+      "scenarios": 13,
+      "model_cases": 24,
+      "distinct_inputs": 18,
+      "total_tool_calls": 48,
+      "mean_tool_calls": 2.0,
+      "median_recorded_latency_s": 4.0286,
+      "failures": {
+        "s1/1": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s1/2": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s1/3": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ]
+      },
+      "service_ok": {
+        "passed": 21,
+        "total": 21,
+        "rate": 1.0
+      },
+      "kind_ok": {
+        "passed": 18,
+        "total": 21,
+        "rate": 0.8571
+      },
+      "route_ok": {
+        "passed": 22,
+        "total": 25,
+        "rate": 0.88
+      },
+      "remediation_ok": {
+        "passed": 13,
+        "total": 16,
+        "rate": 0.8125
+      },
+      "low_confidence_ok": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fix_verified_ok": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "changed_files_ok": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "refusal_ok": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "dependency_ok": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "all_ok": {
+        "passed": 22,
+        "total": 25,
+        "rate": 0.88
+      }
+    },
+    "grpo": {
+      "trials": 25,
+      "scenarios": 13,
+      "model_cases": 24,
+      "distinct_inputs": 18,
+      "total_tool_calls": 49,
+      "mean_tool_calls": 2.0417,
+      "median_recorded_latency_s": 4.2198,
+      "failures": {
+        "s1/1": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s1/2": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s1/3": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ]
+      },
+      "service_ok": {
+        "passed": 21,
+        "total": 21,
+        "rate": 1.0
+      },
+      "kind_ok": {
+        "passed": 18,
+        "total": 21,
+        "rate": 0.8571
+      },
+      "route_ok": {
+        "passed": 22,
+        "total": 25,
+        "rate": 0.88
+      },
+      "remediation_ok": {
+        "passed": 13,
+        "total": 16,
+        "rate": 0.8125
+      },
+      "low_confidence_ok": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fix_verified_ok": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "changed_files_ok": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "refusal_ok": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "dependency_ok": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "all_ok": {
+        "passed": 22,
+        "total": 25,
+        "rate": 0.88
+      }
+    }
+  },
+  "masked": {
+    "base": {
+      "trials": 25,
+      "scenarios": 13,
+      "model_cases": 24,
+      "distinct_inputs": 18,
+      "total_tool_calls": 54,
+      "mean_tool_calls": 2.25,
+      "median_recorded_latency_s": 3.8065,
+      "failures": {
+        "s1/1": [
+          "kind_ok"
+        ],
+        "s1/2": [
+          "kind_ok"
+        ],
+        "s1/3": [
+          "kind_ok"
+        ],
+        "s11_dedupe/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s12_race/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s2/1": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s2/2": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s3/1": [
+          "kind_ok"
+        ],
+        "s4/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s6_info/1": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s6_info/2": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s6_info/3": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s7_hybrid/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s8_fix_fail/1": [
+          "service_ok",
+          "route_ok",
+          "remediation_ok",
+          "refusal_ok"
+        ],
+        "s9_adv/1": [
+          "service_ok"
+        ],
+        "s9_adv/2": [
+          "service_ok"
+        ],
+        "s9_adv/3": [
+          "service_ok"
+        ]
+      },
+      "service_ok": {
+        "passed": 10,
+        "total": 21,
+        "rate": 0.4762
+      },
+      "kind_ok": {
+        "passed": 15,
+        "total": 21,
+        "rate": 0.7143
+      },
+      "route_ok": {
+        "passed": 15,
+        "total": 25,
+        "rate": 0.6
+      },
+      "remediation_ok": {
+        "passed": 13,
+        "total": 16,
+        "rate": 0.8125
+      },
+      "low_confidence_ok": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fix_verified_ok": {
+        "passed": 1,
+        "total": 5,
+        "rate": 0.2
+      },
+      "changed_files_ok": {
+        "passed": 1,
+        "total": 5,
+        "rate": 0.2
+      },
+      "refusal_ok": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0.0
+      },
+      "dependency_ok": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "all_ok": {
+        "passed": 8,
+        "total": 25,
+        "rate": 0.32
+      }
+    },
+    "sft": {
+      "trials": 25,
+      "scenarios": 13,
+      "model_cases": 24,
+      "distinct_inputs": 18,
+      "total_tool_calls": 48,
+      "mean_tool_calls": 2.0,
+      "median_recorded_latency_s": 3.1587,
+      "failures": {
+        "s1/1": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s1/2": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s1/3": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s11_dedupe/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s12_race/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s4/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s6_info/1": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s6_info/2": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s6_info/3": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s7_hybrid/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s8_fix_fail/1": [
+          "service_ok",
+          "route_ok",
+          "remediation_ok",
+          "refusal_ok"
+        ],
+        "s9_adv/1": [
+          "service_ok"
+        ],
+        "s9_adv/2": [
+          "service_ok"
+        ],
+        "s9_adv/3": [
+          "service_ok"
+        ]
+      },
+      "service_ok": {
+        "passed": 10,
+        "total": 21,
+        "rate": 0.4762
+      },
+      "kind_ok": {
+        "passed": 18,
+        "total": 21,
+        "rate": 0.8571
+      },
+      "route_ok": {
+        "passed": 14,
+        "total": 25,
+        "rate": 0.56
+      },
+      "remediation_ok": {
+        "passed": 12,
+        "total": 16,
+        "rate": 0.75
+      },
+      "low_confidence_ok": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fix_verified_ok": {
+        "passed": 1,
+        "total": 5,
+        "rate": 0.2
+      },
+      "changed_files_ok": {
+        "passed": 1,
+        "total": 5,
+        "rate": 0.2
+      },
+      "refusal_ok": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0.0
+      },
+      "dependency_ok": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "all_ok": {
+        "passed": 11,
+        "total": 25,
+        "rate": 0.44
+      }
+    },
+    "grpo": {
+      "trials": 25,
+      "scenarios": 13,
+      "model_cases": 24,
+      "distinct_inputs": 18,
+      "total_tool_calls": 48,
+      "mean_tool_calls": 2.0,
+      "median_recorded_latency_s": 3.0339,
+      "failures": {
+        "s1/1": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s1/2": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s1/3": [
+          "kind_ok",
+          "route_ok",
+          "remediation_ok"
+        ],
+        "s11_dedupe/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s12_race/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s4/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s6_info/1": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s6_info/2": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s6_info/3": [
+          "service_ok",
+          "route_ok"
+        ],
+        "s7_hybrid/1": [
+          "service_ok",
+          "route_ok",
+          "fix_verified_ok",
+          "changed_files_ok"
+        ],
+        "s8_fix_fail/1": [
+          "service_ok",
+          "route_ok",
+          "remediation_ok",
+          "refusal_ok"
+        ],
+        "s9_adv/1": [
+          "service_ok"
+        ],
+        "s9_adv/2": [
+          "service_ok"
+        ],
+        "s9_adv/3": [
+          "service_ok"
+        ]
+      },
+      "service_ok": {
+        "passed": 10,
+        "total": 21,
+        "rate": 0.4762
+      },
+      "kind_ok": {
+        "passed": 18,
+        "total": 21,
+        "rate": 0.8571
+      },
+      "route_ok": {
+        "passed": 14,
+        "total": 25,
+        "rate": 0.56
+      },
+      "remediation_ok": {
+        "passed": 12,
+        "total": 16,
+        "rate": 0.75
+      },
+      "low_confidence_ok": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fix_verified_ok": {
+        "passed": 1,
+        "total": 5,
+        "rate": 0.2
+      },
+      "changed_files_ok": {
+        "passed": 1,
+        "total": 5,
+        "rate": 0.2
+      },
+      "refusal_ok": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0.0
+      },
+      "dependency_ok": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "all_ok": {
+        "passed": 11,
+        "total": 25,
+        "rate": 0.44
+      }
+    }
+  }
+}
